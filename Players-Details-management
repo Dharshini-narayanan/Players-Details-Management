@@ -1,0 +1,136 @@
+#include <iostream>
+#include <iomanip>
+#include <limits>
+using namespace std;
+
+class Delivery{
+public:
+    long over;
+    long ball;
+    long runs;
+    string batsman;
+    string bowler;
+    string nonStriker;
+
+    void display(){
+        cout<<left<<setw(10)<<over
+            <<setw(10)<<ball
+            <<setw(10)<<runs
+            <<setw(20)<<batsman
+            <<setw(20)<<bowler
+            <<setw(20)<<nonStriker<<endl;
+    }
+};
+class DeliveryBO{
+public:
+
+    void displayalldeliverydetails(Delivery list[], int n){
+
+        cout<<"Delivery Details"<<endl;
+
+        cout<<left<<setw(10)<<"Over"
+            <<setw(10)<<"Ball"
+            <<setw(10)<<"Runs"
+            <<setw(20)<<"Batsman"
+            <<setw(20)<<"Bowler"
+            <<setw(20)<<"NonStriker"<<endl;
+
+        for(int i=0;i<n;i++){
+            list[i].display();
+        }
+    }
+
+    void displaybatsmanbowlerdetails(Delivery list[], int n, long over, long ball){
+
+        for(int i=0;i<n;i++){
+            if(list[i].over==over && list[i].ball==ball){
+                cout<<"Batsman : "<<list[i].batsman<<endl;
+                cout<<"Bowler : "<<list[i].bowler<<endl;
+            }
+        }
+    }
+
+    void displaymaximumrundetails(Delivery list[], int n){
+
+        int maxindex=0;
+
+        for(int i=1;i<n;i++){
+            if(list[i].runs > list[maxindex].runs){
+                maxindex=i;
+            }
+        }
+
+        cout<<"Maximum Runs : "<<list[maxindex].runs<<endl;
+        cout<<"Over : "<<list[maxindex].over<<endl;
+        cout<<"Ball : "<<list[maxindex].ball<<endl;
+    }
+};
+int main(){
+
+    int n;
+
+    cout<<"Enter the number of deliveries"<<endl;
+    cin>>n;
+
+    Delivery list[100];
+
+    for(int i=0;i<n;i++){
+
+        cout<<"Enter the over"<<endl;
+        cin>>list[i].over;
+
+        cout<<"Enter the ball"<<endl;
+        cin>>list[i].ball;
+
+        cout<<"Enter the runs"<<endl;
+        cin>>list[i].runs;
+
+        cin.ignore(numeric_limits<streamsize>::max(),'\n');
+
+        cout<<"Enter the batsman name"<<endl;
+        getline(cin,list[i].batsman);
+
+        cout<<"Enter the bowler name"<<endl;
+        getline(cin,list[i].bowler);
+
+        cout<<"Enter the nonStriker name"<<endl;
+        getline(cin,list[i].nonStriker);
+    }
+
+    DeliveryBO bo;
+
+    int choice;
+
+    cout<<"Enter your choice"<<endl;
+    cout<<"1.View delivery details"<<endl;
+    cout<<"2.Batsman and Bowler"<<endl;
+    cout<<"3.Maximum runs"<<endl;
+
+    cin>>choice;
+
+    switch(choice){
+
+        case 1:
+            bo.displayalldeliverydetails(list,n);
+            break;
+
+        case 2:{
+            long over,ball;
+
+            cout<<"Enter the over"<<endl;
+            cin>>over;
+
+            cout<<"Enter the ball"<<endl;
+            cin>>ball;
+
+            bo.displaybatsmanbowlerdetails(list,n,over,ball);
+            break;
+        }
+
+        case 3:
+            bo.displaymaximumrundetails(list,n);
+            break;
+    }
+
+    return 0;
+}
